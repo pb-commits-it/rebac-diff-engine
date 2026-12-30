@@ -1,0 +1,40 @@
+// Enterprise B2B organization, nested teams, folder hierarchy, and document ACLs.
+
+type user {}
+
+type group {
+  relation member: user | group#member
+  permission members = member
+}
+
+type organization {
+  relation admin: user
+  relation member: user | group#member
+  relation guest: user
+}
+
+type folder {
+  relation org: organization
+  relation parent: folder
+  relation owner: user
+  relation editor: user | group#member
+  relation viewer: user | group#member
+  relation blocked: user | group#member
+
+  permission edit = (owner | editor | org->admin | parent->edit) - blocked
+  permission view = (edit | viewer | parent->view) - blocked
+}
+
+type document {
+  relation parent: folder
+  relation owner: user
+  relation editor: user | group#member
+  relation viewer: user | group#member
+  relation blocked: user | group#member
+  relation reviewer: user
+  relation security_cleared: user | group#member
+
+  permission edit = (owner | editor | parent->edit) - blocked
+  permission view = (edit | viewer | parent->view) - blocked
+  permission approve = reviewer & security_cleared - blocked
+}

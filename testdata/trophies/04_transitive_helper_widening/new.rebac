@@ -1,0 +1,14 @@
+type user {}
+type org {
+  relation member: user
+  relation guest: user
+}
+type folder {
+  relation org: org
+  relation viewer: user
+  permission view = viewer | org->member | org->guest
+}
+type document {
+  relation parent: folder
+  permission download = parent->view
+}

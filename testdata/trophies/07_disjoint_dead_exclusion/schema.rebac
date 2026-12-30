@@ -1,0 +1,7 @@
+type user {}
+type service_account {}
+type document {
+  relation service_reader: service_account
+  relation human_blocked: user
+  permission view = service_reader - human_blocked
+}

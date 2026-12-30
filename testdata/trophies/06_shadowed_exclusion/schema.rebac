@@ -1,0 +1,6 @@
+type user {}
+type document {
+  relation editor: user
+  relation blocked: user
+  permission view = editor | (editor - blocked)
+}

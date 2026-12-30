@@ -1,0 +1,10 @@
+type user {}
+type folder {
+  relation viewer: user
+  relation editor: user
+  permission both = viewer & editor
+}
+type document {
+  relation parent: folder
+  permission edit = parent->both
+}

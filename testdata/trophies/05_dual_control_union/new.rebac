@@ -1,0 +1,6 @@
+type user {}
+type document {
+  relation reviewer: user
+  relation security_cleared: user
+  permission approve = reviewer | security_cleared
+}

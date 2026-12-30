@@ -1,0 +1,9 @@
+type user {}
+type org {
+  relation admin: user
+}
+type folder {
+  relation org: org
+  relation owner: user
+  permission edit = owner
+}
